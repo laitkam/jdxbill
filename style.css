@@ -1,0 +1,758 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-dark: #0f172a;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #22d3ee;
+    --white: #ffffff;
+    --black: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Mesh Gradient Background */
+.mesh-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: #0f172a;
+    background-image:
+        radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+        radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+}
+
+.app-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    gap: 2rem;
+}
+
+/* Sidebar Controls */
+.controls {
+    width: 350px;
+    flex-shrink: 0;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    height: sticky;
+    top: 1rem;
+    align-self: flex-start;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.control-section {
+    margin-bottom: 2rem;
+}
+
+.control-section h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+}
+
+.input-group input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 0.8rem;
+    color: white;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-thermal {
+    background: #10b981;
+    color: white;
+    margin-top: 0.5rem;
+}
+
+.btn-thermal:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Invoice Sheet */
+.invoice-container {
+    flex-grow: 1;
+    background: var(--white);
+    color: var(--black);
+    border-radius: 4px;
+    padding: 1.5rem;
+    /* Removed min-height for compactness */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.invoice-logo {
+    height: 80px;
+    width: auto;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.company-details p {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+.invoice-meta {
+    text-align: left;
+}
+
+.invoice-title {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.label {
+    font-size: 0.9rem;
+    color: #4b5563;
+    width: 90px;
+    flex-shrink: 0;
+    text-align: left;
+}
+
+.editable-meta {
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    font-weight: 600;
+    text-align: left;
+    width: 180px;
+    /* Consistent width */
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+}
+
+.editable-meta:hover {
+    border-color: #e5e7eb;
+    background: #f9fafb;
+}
+
+.divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 1rem 0;
+}
+
+.client-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.billing-box h4 {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 0.2rem;
+    letter-spacing: 1px;
+}
+
+.client-input {
+    width: 100%;
+    border: 1px solid transparent;
+    font-size: 1rem;
+    padding: 0.2rem 0.5rem;
+}
+
+.client-input:hover {
+    background: #f9fafb;
+}
+
+.client-name {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+textarea.client-input {
+    height: auto;
+    min-height: 40px;
+    resize: none;
+}
+
+/* Table Design */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+th {
+    background: #f9fafb;
+    padding: 12px;
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 0.9rem;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Summary Section */
+.invoice-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.amount-words {
+    max-width: 50%;
+}
+
+.amount-words h5 {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 0.2rem;
+}
+
+.total-calc {
+    width: 300px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.2rem 0;
+}
+
+.grand-total {
+    border-top: 2px solid #e5e7eb;
+    margin-top: 0.2rem;
+    padding-top: 0.5rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* Footer & Sign */
+.invoice-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.terms .greeting-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: 1rem;
+    font-family: 'Outfit', sans-serif;
+}
+
+.signature-area {
+    text-align: center;
+}
+
+.signature-box {
+    width: 200px;
+    height: 60px;
+    border-bottom: 1px solid #1f2937;
+    margin: 1rem 0 0.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.signature-box.has-signature {
+    border-bottom: none;
+}
+
+.signatory-label {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* --- Thermal Print Mode (58mm) --- */
+body.thermal-mode .invoice-container {
+    width: 58mm !important;
+    padding: 0mm 2mm !important;
+    /* 2mm side margins to prevent spilling */
+    font-size: 11px !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    background: white !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+    line-height: 1.0 !important;
+    box-sizing: border-box !important;
+    /* Ensure padding doesn't increase width */
+}
+
+body.thermal-mode .invoice-logo {
+    height: 60px !important;
+    margin: 0 auto 2px auto !important;
+    filter: grayscale(100%) contrast(200%);
+}
+
+body.thermal-mode .company-details p {
+    font-size: 10px !important;
+    margin-bottom: 0 !important;
+    line-height: 1.1 !important;
+    color: #000 !important;
+    font-weight: 500 !important;
+    text-align: center !important;
+}
+
+body.thermal-mode .invoice-header {
+    flex-direction: column !important;
+    align-items: center !important;
+    margin-bottom: 2px !important;
+}
+
+body.thermal-mode .divider {
+    height: 1px !important;
+    background: #000 !important;
+    margin: 2px 0 !important;
+}
+
+body.thermal-mode .invoice-meta {
+    width: 100% !important;
+    border-top: 1px dashed #000 !important;
+    padding-top: 2px !important;
+    margin-top: 1px !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.thermal-mode .meta-row {
+    justify-content: space-between !important;
+    margin-bottom: 1px !important;
+}
+
+body.thermal-mode .label,
+body.thermal-mode .editable-meta,
+body.thermal-mode .client-name,
+body.thermal-mode .client-input,
+body.thermal-mode .client-input::placeholder,
+body.thermal-mode p,
+body.thermal-mode span,
+body.thermal-mode div {
+    font-size: 10px !important;
+    color: #000 !important;
+    font-weight: 600 !important;
+    /* Heavier for thermal visibility */
+}
+
+body.thermal-mode .client-section {
+    margin-bottom: 0 !important;
+}
+
+body.thermal-mode .billing-box h4 {
+    margin-bottom: 2px !important;
+    font-size: 9px !important;
+}
+
+body.thermal-mode .table-responsive {
+    overflow: hidden !important;
+}
+
+body.thermal-mode table {
+    margin-bottom: 2px !important;
+    min-width: auto !important;
+    /* Remove the 600px min-width */
+    width: 100% !important;
+}
+
+body.thermal-mode table th {
+    background: transparent !important;
+    border-bottom: 1px solid #000 !important;
+    padding: 2px 1px !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+}
+
+body.thermal-mode table td {
+    padding: 0px 1px !important;
+    /* Zero vertical padding */
+    font-size: 10px !important;
+    border-bottom: none !important;
+    color: #000 !important;
+}
+
+body.thermal-mode .invoice-summary {
+    margin-bottom: 2px !important;
+    padding-top: 2px !important;
+    border-top: 1px solid #000 !important;
+}
+
+body.thermal-mode .summary-line {
+    padding: 0 !important;
+    line-height: 1.0 !important;
+}
+
+body.thermal-mode .grand-total {
+    font-size: 18px !important;
+    /* Massive for maximum emphasis */
+    border-top: 2px solid #000 !important;
+    /* Thicker border */
+    margin-top: 5px !important;
+    color: #000 !important;
+    font-weight: 950 !important;
+    /* Max Bold */
+    display: flex !important;
+    justify-content: space-between !important;
+    padding-bottom: 5px !important;
+    /* Some bottom breathing room */
+}
+
+body.thermal-mode .grand-total {
+    font-size: 18px !important;
+}
+
+body.thermal-mode .grand-total span {
+    font-size: 18px !important;
+    font-weight: 900 !important;
+}
+
+
+body.thermal-mode .invoice-footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+body.thermal-mode .signature-area {
+    display: none !important;
+}
+
+body.thermal-mode .greeting-text {
+    font-size: 11px !important;
+    margin-bottom: 5px !important;
+    /* Pad end of receipt */
+    font-weight: bold !important;
+}
+
+/* Print CSS */
+@media print {
+
+    /* --- 1. Common Print Reset --- */
+    @page {
+        margin: 0;
+        size: auto;
+        /* Default to auto, overridden below */
+    }
+
+    body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .mesh-gradient,
+    .no-print,
+    aside.controls {
+        display: none !important;
+    }
+
+    input,
+    textarea {
+        border: none !important;
+        background: none !important;
+        appearance: none;
+        color: #000 !important;
+    }
+
+    /* --- 2. A5 Paper Mode (Default) --- */
+    body:not(.thermal-mode) {
+        width: 148mm;
+    }
+
+    /* We can't conditionally change @page size easily, so we rely on width locking */
+
+    body:not(.thermal-mode) .app-container {
+        padding: 0.5rem;
+        display: block;
+    }
+
+    body:not(.thermal-mode) .invoice-container {
+        box-shadow: none;
+        padding: 0 10mm !important;
+        /* Added side margins for A5 */
+        width: 100% !important;
+        max-width: 148mm !important;
+        min-height: auto;
+        overflow: hidden !important;
+    }
+
+    body:not(.thermal-mode) .table-responsive {
+        overflow: visible !important;
+    }
+
+    body:not(.thermal-mode) table {
+        width: 100% !important;
+        min-width: unset !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    body:not(.thermal-mode) .invoice-logo {
+        height: 60px !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    body:not(.thermal-mode) .invoice-header,
+    body:not(.thermal-mode) .divider,
+    body:not(.thermal-mode) .client-section,
+    body:not(.thermal-mode) .invoice-summary,
+    body:not(.thermal-mode) .invoice-footer {
+        margin-bottom: 0.5rem !important;
+        margin-top: 0.2rem !important;
+    }
+
+    /* --- 3. Thermal Mode (58mm) --- */
+    body.thermal-mode {
+        width: 58mm !important;
+    }
+
+    body.thermal-mode .app-container {
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    body.thermal-mode .invoice-container {
+        width: 58mm !important;
+        padding: 0mm 2mm !important;
+        max-width: 58mm !important;
+        box-shadow: none !important;
+    }
+
+    body.thermal-mode * {
+        color: #000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        visibility: visible !important;
+    }
+
+    body.thermal-mode input,
+    body.thermal-mode textarea {
+        font-weight: 700 !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.invoice-container {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .app-container {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+
+    .controls {
+        width: 100%;
+        position: static;
+        order: 1;
+    }
+
+    .invoice-container {
+        padding: 1.5rem;
+        order: 2;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .invoice-header {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 1rem;
+    }
+
+    .invoice-meta {
+        text-align: left;
+        width: 100%;
+    }
+
+    .meta-row {
+        justify-content: flex-start;
+    }
+
+    .invoice-summary {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .amount-words,
+    .total-calc {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+    }
+}
+
+@media (max-width: 480px) {
+    .invoice-logo {
+        height: 60px;
+    }
+
+    .grand-total {
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 0.8rem;
+    }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jdx Print | Premium Bill Generator</title>
+    <meta name="description"
+        content="Professional GST Invoice Generator for Jdx Print. Create and print sleek invoices with ease.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="mesh-gradient"></div>
+
+    <main class="app-container">
+        <!-- Sidebar/Controls (Hidden on Print) -->
+        <aside class="controls no-print">
+            <div class="brand">
+                <div class="logo-icon"><i class="fas fa-print"></i></div>
+                <h1>Jdx Print</h1>
+            </div>
+
+            <div class="control-section">
+                <h3><i class="fas fa-plus-circle"></i> Add Item</h3>
+                <div class="input-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="customerNameInput" placeholder="Enter Customer Name">
+                </div>
+                <div class="input-group">
+                    <label>Customer Address</label>
+                    <input type="text" id="customerAddressInput" placeholder="Enter Full Address">
+                </div>
+                <div class="input-group">
+                    <label>Customer Phone</label>
+                    <input type="text" id="customerPhoneInput" placeholder="Enter Phone Number">
+                </div>
+                <div class="input-group">
+                    <label for="item">Description</label>
+                    <input type="text" id="item" placeholder="Item/Service name">
+                </div>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="price">Unit Price (₹)</label>
+                        <input type="number" id="price" placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label for="qty">Qty</label>
+                        <input type="number" id="qty" placeholder="1">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="addItem()">
+                    <i class="fas fa-plus"></i> Add to Invoice
+                </button>
+            </div>
+
+            <div class="control-section">
+                <h3><i class="fas fa-cog"></i> Settings</h3>
+                <div class="input-group">
+                    <label for="taxRate">GST Rate (%)</label>
+                    <input type="number" id="taxRate" value="0">
+                </div>
+                <div class="input-group">
+                    <label for="sigUpload">Upload Signature (Optional)</label>
+                    <input type="file" id="sigUpload" accept="image/*" onchange="previewSignature()">
+                </div>
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <i class="fas fa-file-pdf"></i> A5 Print
+                </button>
+                <button class="btn btn-thermal" onclick="printThermal()">
+                    <i class="fas fa-receipt"></i> Thermal Print (58mm)
+                </button>
+            </div>
+        </aside>
+
+        <!-- Invoice Preview Section -->
+        <section class="invoice-container shadow-lg" id="invoice">
+            <!-- Invoice Header -->
+            <header class="invoice-header">
+                <div class="company-info">
+                    <img src="jdx logo.jpg" alt="JDX PRINT Logo" class="invoice-logo">
+                    <div class="company-details">
+                        <p>Lumdaitkhla Bhoirymbong, Ri Bhoi District</p>
+                        <p>Meghalaya - 793103</p>
+                        <p><i class="fas fa-phone"></i> +91 9862189403</p>
+                        <p><i class="fas fa-id-card"></i> GSTIN: GJTPK6624J</p>
+                    </div>
+                </div>
+                <div class="invoice-meta">
+                    <div class="meta-row">
+                        <span class="label">Order No:</span>
+                        <input type="text" id="orderNo" placeholder="PO-123" class="editable-meta">
+                    </div>
+                    <div class="meta-row">
+                        <span class="label">Order Date:</span>
+                        <input type="date" id="orderDate" class="editable-meta">
+                    </div>
+                </div>
+            </header>
+
+            <div class="divider"></div>
+
+            <!-- Client Info Section -->
+            <div class="client-section">
+                <div class="billing-box">
+                    <h4><i class="fas fa-user"></i> BILL TO</h4>
+                    <input type="text" id="customerName" class="client-input client-name" value="Customer Name">
+                    <textarea id="customerAddress" class="client-input" placeholder="Customer Address"></textarea>
+                    <input type="text" id="customerPhone" class="client-input" placeholder="Phone: +91 XXXXX XXXXX">
+                </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="5%">#</th>
+                            <th width="55%">Description</th>
+                            <th width="15%" class="text-right">Price</th>
+                            <th width="10%" class="text-center">Qty</th>
+                            <th width="15%" class="text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsList">
+                        <!-- Dynamic items here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="invoice-summary">
+                <div class="amount-words">
+                    <h5>Amount in Words:</h5>
+                    <p id="amountWordsText">Zero Rupees Only</p>
+                </div>
+                <div class="total-calc">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="subtotalAmount">₹0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>GST (<span id="displayTaxRate">0</span>%):</span>
+                        <span id="taxAmount">₹0.00</span>
+                    </div>
+                    <div class="summary-line grand-total">
+                        <span>Grand Total:</span>
+                        <span id="grandTotalAmount">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="invoice-footer">
+                <div class="terms">
+                    <p class="greeting-text">Thank you. Visit again.</p>
+                </div>
+                <div class="signature-area">
+                    <p>For <strong>Jdx Print</strong></p>
+                    <div class="signature-box" id="sigContainer">
+                        <img id="sigPreview" src="" alt="Signature"
+                            style="display:none; max-width: 100%; max-height: 100%; object-fit: contain;">
+                    </div>
+                    <p class="signatory-label">Authorized Signatory</p>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
